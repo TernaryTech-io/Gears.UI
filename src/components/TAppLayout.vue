@@ -12,6 +12,7 @@
 // The theme's navColor/navText and footerColor/footerText color the navigation and the footer
 // (unset, the theme's own), the same in light and dark mode.
 // Tabler's page, navbar and layout-boxed classes do the work, so it looks like Tabler's layouts.
+// Across the top, the links that don't fit in the bar's line are under More (TNav's `overflow`).
 // On small screens the links fold away behind a menu button, and close again on navigating.
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -82,9 +83,9 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
               <span v-if="brand" class="text-truncate">{{ brand }}</span>
             </slot>
           </div>
-          <div :class="['collapse navbar-collapse', { show: menuOpen }]">
+          <div :class="['collapse navbar-collapse t-app-topbar-links', { show: menuOpen }]">
             <slot name="nav" orientation="horizontal" :folded="false">
-              <TNav :items="items" />
+              <TNav :items="items" overflow />
             </slot>
           </div>
           <div v-if="$slots.actions" class="ms-auto d-flex align-items-center gap-2"><slot name="actions" /></div>

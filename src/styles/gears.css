@@ -804,6 +804,8 @@
 .t-app .t-app-sidebar.navbar-vertical .navbar-brand { justify-content: flex-start; }
 .t-app-floating { margin: var(--t-gap, 1rem) var(--t-gap, 1rem) 0; border: var(--tblr-border-width) solid var(--tblr-border-color); border-radius: var(--tblr-border-radius-lg); box-shadow: var(--tblr-shadow-card, 0 4px 16px rgba(0, 0, 0, 0.08)); }
 .t-app-floating.sticky-top { top: var(--t-gap, 1rem); }
+/* The top bar's links take the room the brand and actions leave, and no more (TNav puts the rest under More). */
+.t-app-topbar-links { min-width: 0; }
 .layout-boxed .t-app-floating { margin-inline: 0; }
 
 /* The navigation's own colors (TAppLayout, theme navColor/navText): its background, with a border
