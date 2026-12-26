@@ -1,0 +1,31 @@
+# Publishes releases to npm. Gitea mirrors main here, and its build of main tags each release (v1.0.7);
+# this waits for that tag, then publishes the same commit with the same version.
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, so an older release never finishes last and takes the `latest` tag.
+concurrency:
+  group: publish-npm
+
+jobs:
+  publish:
+    if: github.server_url == 'https://github.com' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Publish
+        run: bash eng/publish.sh npm
+        env:
+          NPM_API_KEY: ${{ secrets.NPM_API_KEY }}

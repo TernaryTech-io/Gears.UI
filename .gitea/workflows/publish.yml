@@ -1,0 +1,21 @@
+# Publishes every push to the organization's Gitea npm registry. See eng/publish.sh for the versions.
+name: Publish to Gitea
+
+on:
+  push:
+    branches: ['**']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Publish
+        run: bash eng/publish.sh gitea
+        env:
+          PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
