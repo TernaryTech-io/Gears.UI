@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+
+# npm tokens belong in ~/.npmrc or Gears' .npm-token, never in the repository.
+.npmrc
