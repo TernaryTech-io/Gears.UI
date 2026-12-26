@@ -191,3 +191,30 @@ file name gives the title (`02-sizes.vue` → "Sizes"), and a leading `<!-- comm
 description. To add a page, add an entry to `preview/registry.ts` with the 0.x components it
 `replaces`, and a folder of examples. The home page lists the 0.x components that have no
 replacement yet.
+
+## Releases
+
+Every push publishes the package; nobody edits the version by hand. `eng/publish.sh` picks it.
+
+| Push to | Publishes | To |
+| --- | --- | --- |
+| a branch, on Gitea | `1.0.6-feature-x.1`, then `.2`, … under the dist-tag `feature-x` | Gitea |
+| `main`, on Gitea | the next patch (`1.0.7`), and tags the commit `v1.0.7` | Gitea |
+| `main`, on GitHub (mirrored from Gitea) | the version in that tag | npm |
+
+To start a new minor or major, raise `version` in `package.json`. Main publishes the patch after it, so
+`1.1.0` there gives `1.1.1`.
+
+To try a branch's build in an app, point the scope at Gitea in the app's `.npmrc`, then install the
+exact version. A range such as `^1.0.6-feature-x.1` also matches the releases 1.0.6 and 1.0.7, which
+don't have the branch's changes.
+
+```ini
+@ternarytech-io:registry=https://git.ternarytech.io/api/packages/TernaryTech/npm/
+```
+
+```shell
+npm install --save-exact @ternarytech-io/gears-ui@feature-x
+```
+
+The workflows need the secrets `PACKAGES_TOKEN` (Gitea) and `NPM_API_KEY` (GitHub).
